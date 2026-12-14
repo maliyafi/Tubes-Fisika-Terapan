@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[labelfont=bf, labelsep=colon, font=small]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\addto\captionsindonesian{\renewcommand{\refname}{Daftar Pustaka}}
+
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{5pt plus 2pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
+\setlist{topsep=4pt, itemsep=2pt, parsep=0pt, partopsep=0pt}
+
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+\AtBeginDocument{
+    \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+    \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+    \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
+    \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    lineskip=-0.5pt,
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    xleftmargin=12pt,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    aboveskip=6pt,
+    belowskip=6pt,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{red!60!black}
+}
+
+\graphicspath{{figures/}}
+\usepackage{microtype}
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\linespread{1.2}\selectfont Pemodelan Pengaruh Variasi Tekanan Fluida terhadap Pola dan Jangkauan Penyemprotan Air pada Nozzle\par}
+    \vspace{16pt}
+    {\normalsize
+    Rayyan Aqila Anshori (NRP 2042261073)\\
+    Muhammad Ali Yafi' (NRP 2042261022)\\[2pt]
+    \textit{Dosen Pengampu:} Ahmad Radhy, S.Si., M.Si.\\[4pt]
+    Departemen Teknik Instrumentasi, Fakultas Vokasi\\
+    Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia\par}
+\end{center}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}
+
+\vspace{6pt}
+{\small
+\begin{center}
+\textbf{Ringkasan}
+\end{center}
+\linespread{1.15}\selectfont
+Kalau tekanan air di dalam pipa dinaikkan, jarak semprotan \textit{nozzle} memang bertambah jauh, tetapi pertambahannya tidak sebanding dengan kenaikan tekanannya. Pada tugas ini kami menghitung seberapa besar pengaruh tekanan terhadap kecepatan air, debit, dan jarak jatuh semprotan pada sebuah \textit{nozzle} berdiameter $3\text{ mm}$ yang dipasang setinggi $1\text{ m}$. Aliran di dalam \textit{nozzle} dihitung memakai hukum kontinuitas dan persamaan Bernoulli dengan koefisien kecepatan ($C_v$) serta koefisien debit ($C_d$), sedangkan gerak butiran air (\textit{droplet}) di udara dihitung dengan metode Runge--Kutta orde 4 (RK4) di Python dengan memasukkan hambatan udara kuadratik. Sebagai pembanding, model yang sama juga kami jalankan di MATLAB R2026b (\texttt{ode45}) dan seluruh grafiknya digambar memakai Gnuplot. Kami mencoba lima tekanan \textit{gauge} ($100$; $150$; $200$; $250$; dan $300\text{ kPa}$), memvariasikan sudut semprotan ($5^\circ$--$85^\circ$), serta mengubah diameter \textit{nozzle} dan ukuran butiran air. Hasilnya, saat tekanan dinaikkan dari $100$ ke $300\text{ kPa}$, kecepatan keluar naik dari $13{,}60$ menjadi $23{,}55\text{ m/s}$ dan debit naik dari $5{,}53$ menjadi $9{,}57\text{ L/menit}$. Namun jarak semprotan nyatanya hanya naik dari $5{,}88\text{ m}$ menjadi $8{,}12\text{ m}$ karena hambatan udara, dan sudut semprotan paling jauh bergeser ke bawah $45^\circ$ (sekitar $27{,}5^\circ$--$32{,}5^\circ$). Hasil hitungan Python dan MATLAB juga hampir sama persis, dengan selisih jarak jatuh paling besar $3{,}50 \times 10^{-7}\text{ m}$. Semua hasil di laporan ini masih berupa simulasi komputer dan belum diuji langsung di laboratorium.
+
+\vspace{6pt}
+\noindent\textbf{Kata Kunci:} \textit{nozzle} air, tekanan fluida, Bernoulli, hambatan udara, Python RK4, MATLAB \texttt{ode45}.
+\par}
+
+\vspace{4pt}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{6pt}
+
+\section{Pendahuluan}
+
+\subsection{Studi Kasus}
+Kami membayangkan sebuah \textit{nozzle} penyemprot air yang terpasang di ujung pipa berdiameter dalam $D = 16\text{ mm}$. Ujung \textit{nozzle}-nya menyempit menjadi diameter $d_n = 3\text{ mm}$ dan dipasang setinggi $h_0 = 1{,}0\text{ m}$ dari tanah dengan arah miring $\theta_0 = 45^\circ$. Di dalam pipa, air didorong oleh pompa dengan tekanan \textit{gauge} $p_g$ antara $100$ sampai $300\text{ kPa}$ ($1$--$3\text{ bar}$).
+
+Kasus ini kami pilih karena menggabungkan materi mekanika fluida dan gerak peluru sekaligus. Di dalam pipa, kecepatan air naik karena saluran menyempit (kontinuitas) dan energi tekanan berubah menjadi energi gerak (Bernoulli). Setelah keluar ke udara, air pecah menjadi butiran (\textit{droplet}) yang ditarik gravitasi ke bawah dan ditahan oleh udara.
+
+Di kehidupan sehari-hari, orang sering mengira menaikkan tekanan pompa $2$ atau $3$ kali lipat akan membuat semprotan air $2$ atau $3$ kali lebih jauh. Kenyataannya tidak begitu: kecepatan keluar hanya naik mengikuti akar tekanan ($\sqrt{p_g}$), sedangkan di udara, gaya hambat naik sebanding dengan kuadrat kecepatan ($v^2$) dan kehilangan energinya naik pangkat tiga ($v^3$). Karena itu, jarak semprotan lama-lama terasa mentok meskipun tekanannya terus dinaikkan~\cite{munson2013}.
+
+\subsection{Pertanyaan Penelitian}
+Ada empat hal yang ingin kami cari tahu lewat simulasi ini:
+\begin{enumerate}
+    \item Seberapa besar kenaikan kecepatan keluar $v_0$ dan debit $Q$ kalau tekanan $p_g$ dinaikkan dari $100\text{ kPa}$ ke $300\text{ kPa}$?
+    \item Seberapa jauh bedanya jarak semprotan nyata ($R_{\text{RK4}}$) dibanding hitungan tanpa udara ($R_{\text{ideal}}$), dan di sudut berapa jaraknya paling jauh?
+    \item Apakah hitungan Python RK4 ($\Delta t = 0{,}001\text{ s}$) sudah cocok dengan rumus tanpa hambatan, neraca energi, uji $\Delta t$, dan hitungan MATLAB \texttt{ode45}?
+    \item Mana yang lebih berpengaruh terhadap jarak semprotan dan debit: mengubah diameter \textit{nozzle} ($d_n = 2{,}0;\, 3{,}0;\, 4{,}0\text{ mm}$) atau mengubah ukuran butiran air ($d_p = 1{,}0;\, 2{,}0;\, 3{,}0\text{ mm}$)?
+\end{enumerate}
+
+\subsection{Sumber}
+Rumus dasar kontinuitas, Bernoulli, dan metode numerik RK4 kami ambil dari modul kuliah Fisika Terapan Part 2~\cite{radhy2026}. Sifat air, udara, dan koefisien hambatan bola ($C_D = 0{,}47$) diambil dari buku teks mekanika fluida~\cite{munson2013}. Untuk koefisien aliran \textit{nozzle} ($C_d = 0{,}92$ dan $C_v = 0{,}96$) serta cara cek ketidakpastian alat ukur, kami merujuk ke~\cite{readerharris2021,tufino2024,gum2008}.
+
+\section{Tinjauan Pustaka}
+
+\subsection{Aliran di Dalam Nozzle}
+Untuk aliran air yang tunak dan tidak termampatkan di saluran yang menyempit, hubungan tekanan dan kecepatan mengikuti persamaan kontinuitas dan Bernoulli~\cite{radhy2026,munson2013}. Pada alat nyata, selalu ada gesekan dinding dan penyempitan pancaran di mulut \textit{nozzle}, jadi kecepatannya dikalikan faktor koreksi kecepatan $C_v$ dan debitnya dikalikan koefisien debit $C_d$~\cite{readerharris2021}. Selain itu, tekanan di mulut \textit{nozzle} harus tetap di atas tekanan uap air supaya air tidak mendidih dingin dan membentuk gelembung (kavitasi)~\cite{radhy2026}.
+
+\subsection{Gerak Butiran Air di Udara}
+Begitu keluar dari \textit{nozzle}, butiran air mengalami gaya hambat udara yang arahnya berlawanan dengan gerak dan besarnya sebanding dengan $v^2$~\cite{munson2013}. Karena arah $v_x$ dan $v_y$ saling memengaruhi lewat besar kecepatan $|\vec{v}|$, persamaannya tidak bisa diselesaikan dengan rumus parabola biasa. Karena itu kami memakai metode Runge--Kutta orde 4 (RK4) di Python dan membandingkannya dengan \texttt{ode45} di MATLAB~\cite{radhy2026,tufino2024}.
+
+\section{Asumsi dan Metodologi}
+
+\subsection{Asumsi}
+Supaya hitungannya tidak terlalu rumit, kami memakai tujuh anggapan berikut:
+\begin{enumerate}
+    \item Air tidak bisa dimampatkan (massa jenis $\rho$ tetap) dan alirannya di pipa tetap terhadap waktu.
+    \item Rugi gesekan di dalam \textit{nozzle} dirangkum dalam nilai tetap $C_v$ dan $C_d$.
+    \item Setelah keluar dari \textit{nozzle}, air membentuk butiran bola berdiameter $d_p$ yang ukurannya tetap selama terbang.
+    \item Udara di sekitar diam, tidak ada angin ($\vec{v}_{\text{angin}} = \mathbf{0}$).
+    \item Gaya hambat udara memakai rumus kuadratik dengan $C_D = 0{,}47$.
+    \item Penguapan, efek putaran bola, dan tabrakan antar-butiran diabaikan.
+    \item Hitungan berhenti tepat saat butiran menyentuh tanah ($y = 0$).
+\end{enumerate}
+
+\subsection{Daftar Parameter}
+
+Semua angka parameter yang dipakai di program disimpan di berkas \texttt{config\_kasus.json} dan dirangkum pada Tabel~\ref{tab:parameter_acuan}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Daftar Parameter yang Dipakai dalam Simulasi (\texttt{config\_kasus.json})}
+\label{tab:parameter_acuan}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Bagian & Parameter & Simbol & Nilai \\
+\midrule
+Fluida & Massa jenis air ($20\,^\circ\text{C}$) & $\rho$ & $998{,}0\text{ kg/m}^3$ \\
+Fluida & Massa jenis udara & $\rho_u$ & $1{,}204\text{ kg/m}^3$ \\
+Fluida & Tekanan udara luar & $p_{\text{atm}}$ & $101\,325\text{ Pa}$ \\
+Fluida & Tekanan uap air ($20\,^\circ\text{C}$) & $p_{\text{uap}}$ & $2\,340\text{ Pa}$ \\
+Fluida & Percepatan gravitasi & $g$ & $9{,}80665\text{ m/s}^2$ \\
+\textit{Nozzle} & Diameter dalam pipa & $D$ & $0{,}016\text{ m}$ ($16{,}0\text{ mm}$) \\
+\textit{Nozzle} & Diameter mulut \textit{nozzle} & $d_n$ & $0{,}003\text{ m}$ ($3{,}0\text{ mm}$) \\
+\textit{Nozzle} & Koefisien debit & $C_d$ & $0{,}92$ \\
+\textit{Nozzle} & Koefisien kecepatan & $C_v$ & $0{,}96$ \\
+\textit{Nozzle} & Tinggi pemasangan & $h_0$ & $1{,}00\text{ m}$ \\
+\textit{Nozzle} & Sudut awal & $\theta_0$ & $45{,}0^\circ$ \\
+\textit{Droplet} & Diameter butiran air & $d_p$ & $0{,}002\text{ m}$ ($2{,}0\text{ mm}$) \\
+\textit{Droplet} & Koefisien hambat bola & $C_D$ & $0{,}47$ \\
+Hitungan & Langkah waktu & $\Delta t$ & $0{,}001\text{ s}$ \\
+Hitungan & Batas waktu maksimum & $t_{\max}$ & $10{,}0\text{ s}$ \\
+Hitungan & Batas toleransi cek & $\varepsilon_{\text{tol}}$ & $10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Alur Pengerjaan}
+Pertama, kami menurunkan rumus aliran \textit{nozzle} dan gerak butiran air. Kedua, rumus tersebut ditulis ke dalam program Python (\texttt{simulasi\_nozzle.py}) untuk menjalankan lima skenario tekanan ($100$--$300\text{ kPa}$), variasi sudut ($5^\circ$--$85^\circ$), serta perubahan diameter $d_n$ dan $d_p$. Ketiga, hasilnya dicek terhadap rumus tanpa udara, neraca energi, variasi $\Delta t$, dan dibandingkan dengan MATLAB \texttt{ode45} (\texttt{validasi\_ode45.m}). Terakhir, semua grafiknya dibuat memakai Gnuplot (\texttt{plot\_semua.gp}).
+
+\section{Penurunan Rumus}
+
+\subsection{Luas Penampang dan Rasio Diameter}
+Pipa masuk berdiameter $D$ dan mulut \textit{nozzle} berdiameter $d_n$ berbentuk lingkaran, jadi luasnya:
+\begin{equation}
+A_1 = \frac{\pi}{4}D^2, \qquad A_n = \frac{\pi}{4}d_n^2,
+\label{eq:luas_penampang}
+\end{equation}
+dengan perbandingan diameter:
+\begin{equation}
+\beta = \frac{d_n}{D}, \qquad \frac{A_n}{A_1} = \beta^2.
+\label{eq:rasio_beta}
+\end{equation}
+
+\subsection{Kontinuitas}
+Air yang mengalir di pipa sama banyaknya dengan yang keluar dari \textit{nozzle}~\cite{radhy2026}:
+\begin{equation}
+Q = A_1 v_1 = A_n v_0 \implies v_1 = \frac{A_n}{A_1} v_0 = \beta^2 v_0,
+\label{eq:kontinuitas}
+\end{equation}
+di mana $v_1$ kecepatan air di dalam pipa dan $v_0$ kecepatan air saat keluar dari \textit{nozzle}.
+
+\subsection{Persamaan Bernoulli dan Batas Kavitasi}
+Titik~1 diambil di dalam pipa pada tekanan \textit{gauge} $p_g$ ($p_1 = p_{\text{atm}} + p_g$) dan titik~2 di mulut \textit{nozzle} yang terbuka ke udara luar ($p_2 = p_{\text{atm}}$) pada tinggi yang sama ($z_1 = z_2 = h_0$). Dari persamaan Bernoulli~\cite{radhy2026}:
+\begin{equation}
+p_1 + \frac{1}{2}\rho v_1^2 + \rho g z_1 = p_2 + \frac{1}{2}\rho v_{0,\text{ideal}}^2 + \rho g z_2.
+\label{eq:bernoulli_garis_arus}
+\end{equation}
+Karena $p_1 - p_2 = p_g$, $z_1 = z_2$, dan $v_1 = \beta^2 v_{0,\text{ideal}}$ dari (3), didapat:
+\begin{equation}
+p_g = \frac{1}{2}\rho v_{0,\text{ideal}}^2 (1 - \beta^4) \implies v_{0,\text{ideal}} = \frac{1}{\sqrt{1-\beta^4}}\sqrt{\frac{2p_g}{\rho}}.
+\label{eq:v0_ideal}
+\end{equation}
+Dengan memasukkan koefisien kecepatan $C_v$ dan koefisien debit $C_d$, kecepatan keluar dan debit nyatanya menjadi:
+\begin{equation}
+v_0 = \frac{C_v}{\sqrt{1-\beta^4}}\sqrt{\frac{2p_g}{\rho}},
+\label{eq:bernoulli_v0}
+\end{equation}
+\begin{equation}
+Q = C_d A_n \frac{1}{\sqrt{1-\beta^4}}\sqrt{\frac{2p_g}{\rho}}.
+\label{eq:bernoulli_Q}
+\end{equation}
+Supaya tidak terjadi kavitasi di mulut \textit{nozzle}, tekanan mutlak di sana harus lebih besar dari tekanan uap air:
+\begin{equation}
+\Delta p_{\text{kavitasi}} = p_{\text{atm}} - p_{\text{uap}}(T) > 0.
+\label{eq:kavitasi}
+\end{equation}
+
+\subsection{Gerak Peluru Ideal (Tanpa Udara)}
+Kalau hambatan udara diabaikan ($\kappa = 0$), butiran air bergerak dari $(0, h_0)$ dengan kecepatan awal $v_{x0} = v_0\cos\theta_0$ dan $v_{y0} = v_0\sin\theta_0$:
+\begin{equation}
+x(t) = (v_0\cos\theta_0)t, \qquad y(t) = h_0 + (v_0\sin\theta_0)t - \frac{1}{2}gt^2.
+\label{eq:kinematika_ideal}
+\end{equation}
+Saat menyentuh tanah ($y(t_{\text{ideal}}) = 0$), waktu terbang dan jarak jatuhnya adalah:
+\begin{equation}
+t_{\text{ideal}} = \frac{v_0\sin\theta_0 + \sqrt{(v_0\sin\theta_0)^2 + 2gh_0}}{g},
+\label{eq:t_ideal}
+\end{equation}
+\begin{equation}
+R_{\text{ideal}} = (v_0\cos\theta_0)\,t_{\text{ideal}}.
+\label{eq:r_ideal}
+\end{equation}
+
+\subsection{Gerak Butiran Air dengan Hambatan Udara}
+Butiran air berbentuk bola berdiameter $d_p$ punya massa $m_p = \frac{\pi}{6}\rho d_p^3$ dan luas penampang $A_p = \frac{\pi}{4}d_p^2$. Gaya hambat udara yang melawan arah geraknya adalah~\cite{munson2013}:
+\begin{equation}
+\vec{F}_d = -\frac{1}{2}\rho_u C_D A_p |\vec{v}|\,\vec{v},
+\label{eq:gaya_seret}
+\end{equation}
+dengan $|\vec{v}| = \sqrt{v_x^2 + v_y^2}$. Kalau dibagi massa $m_p$, muncul konstanta hambatan $\kappa$:
+\begin{equation}
+\kappa = \frac{\rho_u C_D A_p}{2 m_p} = \frac{\rho_u C_D (\frac{\pi}{4}d_p^2)}{2 (\frac{\pi}{6}\rho d_p^3)} = \frac{3\,\rho_u C_D}{4\,\rho\, d_p}.
+\label{eq:kappa}
+\end{equation}
+\textbf{Pemeriksaan satuan.} Pembilang pada $\kappa$ bersatuan $\text{kg/m}^3$, penyebutnya $(\text{kg/m}^3)\cdot\text{m}$, jadi satuan $\kappa$ adalah $\text{m}^{-1}$. Saat dikalikan $|\vec{v}|v_x$, satuannya menjadi $\text{m}^{-1}\cdot(\text{m/s})^2 = \text{m/s}^2$, cocok dengan satuan percepatan.
+
+Dari Hukum II Newton, persamaan geraknya menjadi:
+\begin{equation}
+\frac{\mathrm{d}x}{\mathrm{d}t} = v_x, \qquad \frac{\mathrm{d}y}{\mathrm{d}t} = v_y,
+\label{eq:ode_pos}
+\end{equation}
+\begin{equation}
+\frac{\mathrm{d}v_x}{\mathrm{d}t} = -\kappa |\vec{v}| v_x, \qquad
+\frac{\mathrm{d}v_y}{\mathrm{d}t} = -g - \kappa |\vec{v}| v_y.
+\label{eq:ode_gerak}
+\end{equation}
+
+\subsection{Neraca Energi dan Daya yang Hilang}
+Energi mekanik per satuan massa butiran di udara adalah:
+\begin{equation}
+E_{\text{mek}}(t) = \frac{1}{2}\left(v_x(t)^2 + v_y(t)^2\right) + g y(t).
+\label{eq:energi}
+\end{equation}
+Laju energi yang hilang akibat gaya hambat udara bernilai:
+\begin{equation}
+P_{\text{drag}}(t) = \frac{\vec{F}_d \cdot \vec{v}}{m_p} = -\kappa |\vec{v}|^3,
+\label{eq:daya_drag}
+\end{equation}
+sehingga total kerja gaya hambat hingga waktu $t$ harus sama dengan selisih energi mekaniknya:
+\begin{equation}
+W_{\text{drag}}(t) = \int_0^t P_{\text{drag}}(\tau)\,\mathrm{d}\tau = E_{\text{mek}}(t) - E_{\text{mek}}(0).
+\label{eq:usaha_energi}
+\end{equation}
+
+\subsection{Metode RK4 dan Titik Jatuh}
+Dengan menulis keadaan sistem $\mathbf{s} = [x, y, v_x, v_y]^\mathsf{T}$ dan $\mathrm{d}\mathbf{s}/\mathrm{d}t = \mathbf{f}(\mathbf{s})$, metode RK4 memajukan hitungan tiap langkah $\Delta t$ lewat empat tahap~\cite{radhy2026}:
+\begin{align}
+\mathbf{k}_1 &= \mathbf{f}(\mathbf{s}_n), \qquad
+\mathbf{k}_2 = \mathbf{f}\!\left(\mathbf{s}_n + \frac{1}{2}\Delta t\,\mathbf{k}_1\right), \nonumber \\
+\mathbf{k}_3 &= \mathbf{f}\!\left(\mathbf{s}_n + \frac{1}{2}\Delta t\,\mathbf{k}_2\right), \qquad
+\mathbf{k}_4 = \mathbf{f}(\mathbf{s}_n + \Delta t\,\mathbf{k}_3), \nonumber \\
+\mathbf{s}_{n+1} &= \mathbf{s}_n + \frac{\Delta t}{6}(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4).
+\label{eq:rk4}
+\end{align}
+Ketika ketinggiannya melewati tanah ($y_n > 0$ lalu $y_{n+1} \le 0$), kami memakai perbandingan $\alpha = y_n / (y_n - y_{n+1})$ untuk menebak posisi jatuh $R_{\text{RK4}}$ dan waktu terbang $t_{\text{akhir}}$ tepat di $y = 0$:
+\begin{equation}
+R_{\text{RK4}} = x_n + \alpha(x_{n+1} - x_n), \qquad t_{\text{akhir}} = t_n + \alpha\,\Delta t.
+\label{eq:interpolasi}
+\end{equation}
+
+\FloatBarrier
+\section{Simulasi, Hasil, dan Pembahasan}
+
+\subsection{Gambaran 3D Sistem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig1_skema_3d.png}
+\caption{Gambaran 3D sistem \textit{nozzle} dan lintasan semprotan air pada $p_g = 200\text{ kPa}$, $h_0 = 1{,}0\text{ m}$, dan $\theta_0 = 45^\circ$.}
+\label{fig:skema3d}
+\end{figure}
+
+Gambar~\ref{fig:skema3d} memperlihatkan posisi pipa, \textit{nozzle}, dan lintasan semprotan air pada tekanan $200\text{ kPa}$. Garis abu-abu adalah pipa dan \textit{nozzle} yang dimiringkan $45^\circ$ di ketinggian $1{,}0\text{ m}$, kurva biru adalah lintasan air di udara, sedangkan garis putus-putus merah di bawah menunjukkan jarak jatuhnya di tanah sejauh $R_{\text{RK4}} = 7{,}30\text{ m}$.
+
+Semua hitungan dari Persamaan~\eqref{eq:luas_penampang}--\eqref{eq:interpolasi} dijalankan oleh \texttt{simulasi\_nozzle.py} memakai angka dari Tabel~\ref{tab:parameter_acuan}, lalu grafiknya dibuat dengan \texttt{plot\_semua.gp}.
+
+\subsection{Ringkasan Hasil Lima Tekanan}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ringkasan Hasil Lima Variasi Tekanan ($\theta_0 = 45^\circ$, $d_p = 2{,}0\text{ mm}$, $h_0 = 1{,}0\text{ m}$)}
+\label{tab:ringkasan}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$p_g$ & $v_0$ & $Q$ & $R_{\text{ideal}}$ & $R_{\text{RK4}}$ & $t_{\text{akhir}}$ & $W_{\text{drag}}$ \\
+(kPa) & (m/s) & (L/mnt) & (m) & (m) & (s) & (J/kg) \\
+\midrule
+100 & 13,60 & 5,53 & 19,81 & 5,88 & 1,485 & $-84{,}83$ \\
+150 & 16,65 & 6,77 & 29,25 & 6,71 & 1,616 & $-130{,}10$ \\
+200 & 19,23 & 7,82 & 38,69 & 7,30 & 1,708 & $-175{,}72$ \\
+250 & 21,50 & 8,74 & 48,12 & 7,76 & 1,779 & $-221{,}51$ \\
+300 & 23,55 & 9,57 & 57,55 & 8,12 & 1,836 & $-267{,}41$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:ringkasan} merangkum hasil akhir untuk kelima tekanan. Dengan $\Delta t = 0{,}001\text{ s}$, jumlah langkah waktu yang tercatat adalah $1\,487$ titik ($100\text{ kPa}$), $1\,617$ titik ($150\text{ kPa}$), $1\,709$ titik ($200\text{ kPa}$), $1\,780$ titik ($250\text{ kPa}$), dan $1\,837$ titik ($300\text{ kPa}$). Terlihat jelas bahwa tambahan tekanan $50\text{ kPa}$ dari $100$ ke $150\text{ kPa}$ menambah jarak jatuh $0{,}83\text{ m}$, tetapi dari $250$ ke $300\text{ kPa}$ hanya menambah $0{,}36\text{ m}$ karena energi yang hilang akibat hambatan udara ($W_{\text{drag}}$) membengkak hingga $-267{,}41\text{ J/kg}$. Selisih antara hitungan tanpa udara ($R_{\text{ideal}}$) dan hitungan nyata ($R_{\text{RK4}}$) juga melebar dari $13{,}93\text{ m}$ menjadi $49{,}43\text{ m}$.
+
+\subsection{Kecepatan Keluar dan Debit terhadap Tekanan}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\linewidth]{fig2_kecepatan_vs_tekanan.png}
+\caption{Kecepatan keluar \textit{nozzle} $v_0$ dan debit $Q$ untuk berbagai tekanan $p_g$.}
+\label{fig:v_vs_p}
+\end{figure}
+
+Gambar~\ref{fig:v_vs_p} menunjukkan kenaikan $v_0$ dan $Q$ saat tekanan dinaikkan. Sesuai rumus~\eqref{eq:bernoulli_v0} dan~\eqref{eq:bernoulli_Q}, keduanya naik mengikuti $\sqrt{p_g}$. Ketika tekanan dinaikkan $3\times$ dari $100$ ke $300\text{ kPa}$, $v_0$ naik dari $13{,}60$ menjadi $23{,}55\text{ m/s}$ dan $Q$ dari $5{,}53$ menjadi $9{,}57\text{ L/menit}$ (naik tepat $\sqrt{3} \approx 1{,}732\times$). Garis yang agak melengkung ke bawah menandakan bahwa bahkan sebelum air keluar ke udara, tambahan kecepatan per kenaikan tekanan sudah makin kecil di tekanan tinggi.
+
+\subsection{Bentuk Lintasan Semprotan pada Lima Tekanan}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{fig3_trayektori_5skenario.png}
+\caption{Bentuk lintasan semprotan air $y(x)$ pada lima tekanan ($\theta_0 = 45^\circ$, $d_p = 2{,}0\text{ mm}$, $h_0 = 1{,}0\text{ m}$).}
+\label{fig:trayektori}
+\end{figure}
+
+Pada Gambar~\ref{fig:trayektori}, bentuk lintasan $y(x)$ tidak simetris seperti parabola biasa: sisi turunnya jauh lebih menukik daripada sisi naiknya karena kecepatan mendatar $v_x$ terus melambat ditahan udara. Tinggi puncaknya naik dari $y_{\max} = 3{,}12\text{ m}$ ($100\text{ kPa}$) menjadi $3{,}62\text{ m}$ ($150\text{ kPa}$), $3{,}99\text{ m}$ ($200\text{ kPa}$), $4{,}30\text{ m}$ ($250\text{ kPa}$), dan $4{,}55\text{ m}$ ($300\text{ kPa}$), tetapi jarak jatuhnya di sumbu $x$ terlihat makin berhimpitan untuk tekanan $200$, $250$, dan $300\text{ kPa}$.
+
+\FloatBarrier
+\subsection{Perubahan Kecepatan, Daya Hilang, dan Energi terhadap Waktu}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\linewidth]{fig4_dinamika_waktu.png}
+\caption{Kecepatan butiran, daya yang hilang akibat hambatan udara, dan sisa energi mekanik terhadap waktu.}
+\label{fig:dinamika}
+\end{figure}
+
+Gambar~\ref{fig:dinamika} memperlihatkan perubahan kecepatan $v(t)$, daya yang hilang $P_{\text{drag}}(t)$, dan sisa energi $E_{\text{mek}}/E_0$ selama air di udara. Di grafik paling atas, kecepatan turun sangat cepat dalam $0{,}5\text{ s}$ pertama, lalu hampir sama di kisaran $5{,}91$--$6{,}29\text{ m/s}$ saat menyentuh tanah. Penyebabnya terlihat di grafik tengah: pada $t = 0$ untuk $300\text{ kPa}$, daya yang hilang ($P_{\text{drag}} = -\kappa v^3$) langsung menyentuh sekitar $-2{,}78\text{ kW/kg}$ sebelum cepat mengecil setelah $t > 0{,}6\text{ s}$. Akibatnya, di grafik bawah terlihat bahwa pada $300\text{ kPa}$, lebih dari $80\%$ energi awalnya habis sebelum air jatuh ke tanah.
+
+\subsection{Jarak Jatuh terhadap Sudut Semprotan}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.64\linewidth]{fig5_jangkauan_dan_sudut.png}
+\caption{Jarak semprotan terhadap sudut $\theta_0$ (atas) dan perbandingan model tanpa udara vs RK4 terhadap tekanan (bawah).}
+\label{fig:sudut}
+\end{figure}
+
+Gambar~\ref{fig:sudut} menunjukkan hasil sapuan sudut $\theta_0$ (atas) serta perbandingan jarak semprotan tanpa udara vs RK4 (bawah). Di grafik atas, puncak kurvanya bergeser ke kiri (di bawah $45^\circ$): sudut terbaiknya adalah $32{,}5^\circ$ ($R_{\max} = 6{,}23\text{ m}$) pada $100\text{ kPa}$, $30{,}0^\circ$ pada $150$--$250\text{ kPa}$ ($7{,}16\text{ m}$; $7{,}84\text{ m}$; dan $8{,}37\text{ m}$), serta $27{,}5^\circ$ ($8{,}81\text{ m}$) pada $300\text{ kPa}$. Sudut yang lebih rendah membuat waktu terbang lebih singkat, sehingga energi yang terbuang di udara lebih sedikit. Di grafik bawah, hitungan tanpa udara ($R_{\text{ideal}}$) terus naik hampir lurus sampai $57{,}55\text{ m}$ pada $300\text{ kPa}$, sedangkan hitungan nyata ($R_{\text{RK4}}$) mulai mendatar menuju $8{,}12\text{ m}$.
+
+\FloatBarrier
+\subsection{Pengaruh Ukuran Nozzle dan Ukuran Butiran Air}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Pengaruh Perubahan $d_n$ dan $d_p$ pada $p_g = 200\text{ kPa}$, $\theta_0 = 45^\circ$}
+\label{tab:sensitivitas}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Parameter yang Diubah & Nilai & $v_0$ (m/s) & $Q$ (L/mnt) & $R_{\text{RK4}}$ (m) \\
+\midrule
+Diameter \textit{nozzle} ($d_n$) & $2{,}0\text{ mm}$ & 19,22 & 3,47 & 7,30 \\
+Diameter \textit{nozzle} ($d_n$) & $3{,}0\text{ mm}$ & 19,23 & 7,82 & 7,30 \\
+Diameter \textit{nozzle} ($d_n$) & $4{,}0\text{ mm}$ & 19,26 & 13,91 & 7,31 \\
+\midrule
+Diameter butiran ($d_p$) & $1{,}0\text{ mm}$ & 19,23 & 7,82 & 4,43 \\
+Diameter butiran ($d_p$) & $2{,}0\text{ mm}$ & 19,23 & 7,82 & 7,30 \\
+Diameter butiran ($d_p$) & $3{,}0\text{ mm}$ & 19,23 & 7,82 & 9,57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:sensitivitas} menunjukkan hasil saat $d_n$ dan $d_p$ diubah satu per satu pada $p_g = 200\text{ kPa}$ dan $\theta_0 = 45^\circ$. Memperbesar lubang \textit{nozzle} $d_n$ dari $2{,}0\text{ mm}$ ke $4{,}0\text{ mm}$ menaikkan debit $Q$ sebesar $4{,}01\times$ ($3{,}47 \rightarrow 13{,}91\text{ L/menit}$) sesuai $Q \propto d_n^2$, tetapi kecepatan keluar ($19{,}22 \rightarrow 19{,}26\text{ m/s}$) dan jarak jatuh ($7{,}30 \rightarrow 7{,}31\text{ m}$) hampir tidak berubah karena $d_n$ jauh lebih kecil dari diameter pipa $D$. Sebaliknya, memperbesar ukuran butiran air $d_p$ dari $1{,}0\text{ mm}$ ke $3{,}0\text{ mm}$ menurunkan $\kappa$ menjadi sepertiganya ($0{,}425 \rightarrow 0{,}142\text{ m}^{-1}$), sehingga jarak semprotannya melonjak lebih dari dua kali lipat dari $4{,}43\text{ m}$ menjadi $9{,}57\text{ m}$.
+
+\subsection{Pemeriksaan Hitungan, Uji Langkah Waktu, dan Batas Kavitasi}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Uji Langkah Waktu $\Delta t$ pada Metode RK4 ($p_g = 200\text{ kPa}$, $\theta_0 = 45^\circ$)}
+\label{tab:konvergensi}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\Delta t$ (s) & $R_{\text{RK4}}$ (m) & Selisih Relatif $R$ & $|\Delta E/E_0|_{\max}$ ($\kappa=0$) \\
+\midrule
+0,0200 & 7,3012665 & $1{,}500 \times 10^{-5}$ & $1{,}845 \times 10^{-5}$ \\
+0,0100 & 7,3013561 & $2{,}741 \times 10^{-6}$ & $6{,}173 \times 10^{-6}$ \\
+0,0050 & 7,3013690 & $9{,}614 \times 10^{-7}$ & $3{,}085 \times 10^{-9}$ \\
+0,0020 & 7,3013756 & $7{,}006 \times 10^{-8}$ & $2{,}469 \times 10^{-7}$ \\
+0,0010 & 7,3013759 & $2{,}954 \times 10^{-8}$ & $6{,}149 \times 10^{-10}$ \\
+0,0005 & 7,3013760 & $9{,}305 \times 10^{-9}$ & $3{,}066 \times 10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sebelum memakai hasilnya, kami mengecek dulu apakah kode Python sudah menghitung dengan benar:
+\begin{enumerate}
+    \item \textbf{Kasus tanpa udara ($\kappa = 0$):} Pada kelima tekanan, selisih $R_{\text{RK4}}$ terhadap rumus ideal hanya $1{,}16 \times 10^{-8}\text{ m}$ ($200\text{ kPa}$) sampai $1{,}12 \times 10^{-6}\text{ m}$ ($300\text{ kPa}$), dengan perubahan energi maksimum $3{,}95 \times 10^{-8}$.
+    \item \textbf{Neraca usaha--energi ($\kappa > 0$):} Selisih antara perubahan energi mekanik dan kerja hambatan udara $W_{\text{drag}}$ hanya $4{,}59 \times 10^{-4}$ hingga $3{,}69 \times 10^{-3}\text{ J/kg}$.
+    \item \textbf{Uji langkah waktu ($\Delta t$):} Tabel~\ref{tab:konvergensi} membandingkan berbagai $\Delta t$ terhadap acuan $\Delta t_{\text{ref}} = 0{,}0001\text{ s}$. Pada $\Delta t = 0{,}001\text{ s}$ yang kami pakai, selisih relatifnya sudah $2{,}95 \times 10^{-8}$ dan perubahan energinya $6{,}15 \times 10^{-10}$.
+    \item \textbf{Batas aman kavitasi:} Di mulut \textit{nozzle}, $p_{\text{atm}} - p_{\text{uap}} = 98{,}985\text{ kPa} > 0$, jadi air tidak mengalami kavitasi.
+\end{enumerate}
+
+\subsection{Perbandingan dengan MATLAB ode45}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\linewidth]{fig6_validasi_matlab.png}
+\caption{Perbandingan Python RK4 dan MATLAB \texttt{ode45} pada $p_g = 200\text{ kPa}$: kurva ketinggian $y(t)$ (atas) dan selisih $y_{\text{Python}} - y_{\text{MATLAB}}$ (bawah).}
+\label{fig:validasi_matlab}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Perbandingan Hasil Python RK4 dan MATLAB \texttt{ode45}}
+\label{tab:validasi_matlab}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p_g$ & $R_{\text{Python}}$ & $R_{\text{MATLAB}}$ & $|R_{\text{Py}} - R_{\text{Mat}}|$ & $\text{RMSE}_y$ \\
+(kPa) & (m) & (m) & (m) & (m) \\
+\midrule
+100 & 5,883019 & 5,883019 & $3{,}50 \times 10^{-7}$ & $6{,}00 \times 10^{-6}$ \\
+150 & 6,712590 & 6,712590 & $2{,}76 \times 10^{-7}$ & $5{,}58 \times 10^{-6}$ \\
+200 & 7,301376 & 7,301376 & $2{,}18 \times 10^{-7}$ & $6{,}40 \times 10^{-6}$ \\
+250 & 7,755684 & 7,755684 & $2{,}53 \times 10^{-7}$ & $2{,}90 \times 10^{-6}$ \\
+300 & 8,124500 & 8,124500 & $1{,}21 \times 10^{-10}$ & $2{,}91 \times 10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gambar~\ref{fig:validasi_matlab} dan Tabel~\ref{tab:validasi_matlab} membandingkan hasil Python RK4 dengan MATLAB R2026b (\texttt{validasi\_\-ode45.m}) memakai \texttt{ode45} ($\text{RelTol} = 10^{-10}$, $\text{AbsTol} = 10^{-12}$, dan \texttt{Events} untuk berhenti saat $y=0$). Pada Gambar~\ref{fig:validasi_matlab} ($p_g = 200\text{ kPa}$), kurva Python dan titik-titik MATLAB menempel sepanjang $1{,}708\text{ s}$, dengan selisih $y_{\text{Python}} - y_{\text{MATLAB}}$ di kisaran $\pm 0{,}005\text{ mm}$ ($\text{RMSE}_y = 6{,}40 \times 10^{-6}\text{ m}$, $\text{NRMSE} = 1{,}60 \times 10^{-4}\%$) yang memang berasal dari pembulatan 5 angka desimal saat menyimpan CSV ($10^{-5}/\sqrt{12} \approx 2{,}89 \times 10^{-6}\text{ m}$). Di Tabel~\ref{tab:validasi_matlab}, selisih jarak jatuh untuk kelima tekanan semuanya di bawah $3{,}50 \times 10^{-7}\text{ m}$.
+
+\subsection{Batasan Model}
+Semua pengecekan di atas baru memastikan hitungan Python dan MATLAB sesuai dengan rumusnya, bukan menguji alat sungguhan. Model ini punya beberapa batasan: ukuran butiran air dianggap seragam ($d_p$ tetap), belum menghitung proses pecahnya pancaran air menjadi tetesan, penggabungan tetesan, angin samping, penguapan, serta perubahan nilai $C_D$ terhadap kecepatan.
+
+\FloatBarrier
+\section{Kaitan dengan Instrumentasi}
+
+\subsection{Alur Pengukuran}
+Kalau sistem ini dibuat dan diuji sungguhan, tekanannya dibaca memakai sensor tekanan \textit{gauge} di pipa hulu, diameter $D$ dan $d_n$ diukur dengan jangka sorong, sudutnya dengan busur derajat, dan debitnya dicek dengan menampung air lalu menimbangnya terhadap waktu. Data ukuran itu kemudian dimasukkan ke program Python (RK4), dibandingkan dengan MATLAB (\texttt{ode45}), dan digambar dengan Gnuplot.
+
+\subsection{Catatan Alat dan Pemakaian}
+\begin{itemize}
+    \item \textbf{Pemilihan Sensor Tekanan dan Ukur Diameter:} Sensor tekanan kecil seperti MPX5010DP dengan ADC 10-bit hanya mampu membaca perubahan sekitar $10{,}9\text{ Pa}$ pada rentang tekanannya yang rendah, jadi untuk tekanan $100$--$300\text{ kPa}$ perlu sensor tekanan industri hingga $400\text{ kPa}$ yang dinolkan dulu sebelum dipakai~\cite{radhy2026}. Diameter $d_n$ juga harus diukur teliti dengan jangka sorong ($u(d_n) = 0{,}05\text{ mm}$) karena debit $Q \propto d_n^2$ sangat sensitif terhadap kesalahan ukur diameter.
+    \item \textbf{Perkiraan Debit dari Tekanan dan Saran Operasi:} Jika nilai $C_d$ dan $C_v$ sudah dicocokkan lewat pengukuran langsung~\cite{readerharris2021,gum2008}, Persamaan~\eqref{eq:bernoulli_v0}--\eqref{eq:bernoulli_Q} bisa dipakai untuk menebak debit hanya dari bacaan sensor tekanan. Selain itu, supaya jarak semprotan maksimal tanpa memboroskan daya pompa, tekanan kerja sebaiknya cukup di kisaran $200$--$250\text{ kPa}$ dengan sudut pasang $27{,}5^\circ$--$32{,}5^\circ$ (bukan $45^\circ$).
+\end{itemize}
+
+\section{Kesimpulan}
+Dari simulasi ini kami menyimpulkan beberapa hal:
+\begin{enumerate}
+    \item Saat tekanan dinaikkan dari $100$ ke $300\text{ kPa}$, kecepatan keluar naik dari $13{,}60$ menjadi $23{,}55\text{ m/s}$ dan debit naik dari $5{,}53$ menjadi $9{,}57\text{ L/menit}$ (naik sebanding $\sqrt{p_g}$).
+    \item Jarak semprotan nyatanya hanya naik dari $5{,}88$ menjadi $8{,}12\text{ m}$ karena hambatan udara, jauh di bawah hitungan tanpa udara ($19{,}81 \rightarrow 57{,}55\text{ m}$). Sudut semprotan paling jauh bergeser ke $27{,}5^\circ$--$32{,}5^\circ$.
+    \item Ukuran butiran air ($d_p$) jauh lebih menentukan jarak semprotan ($4{,}43 \rightarrow 9{,}57\text{ m}$) dibanding diameter \textit{nozzle} ($d_n$) yang lebih banyak mengatur besar debit ($3{,}47 \rightarrow 13{,}91\text{ L/menit}$).
+    \item Hitungan Python RK4 ($\Delta t = 0{,}001\text{ s}$) telah sesuai dengan rumus tanpa hambatan udara (galat $\le 1{,}12 \times 10^{-6}\text{ m}$) serta hampir identik dengan MATLAB \texttt{ode45} (selisih jarak jatuh $\le 3{,}50 \times 10^{-7}\text{ m}$ dan $\text{RMSE}_y \le 6{,}40 \times 10^{-6}\text{ m}$). Sebagai langkah lanjutan, model ini dapat diuji langsung di labo\-ra\-to\-rium dengan mengukur debit, tekanan, serta jarak jatuh air sebenarnya.
+
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{radhy2026}
+A.~Radhy, \emph{Modul Fisika Terapan --- Part 2: Mekanika Fluida}. Surabaya: Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember, 2026.
+
+\bibitem{munson2013}
+B.~R. Munson, T.~H. Okiishi, W.~W. Huebsch, and A.~P. Rothmayer, \emph{Fundamentals of Fluid Mechanics}, 7th~ed. Hoboken, NJ: John Wiley \& Sons, 2013.
+
+\bibitem{readerharris2021}
+M.~Reader-Harris, C.~Forsyth, and T.~Boussouara, ``The calculation of the uncertainty of the orifice-plate discharge coefficient,'' \emph{Flow Measurement and Instrumentation}, vol.~82, p.~102043, 2021.
+
+\bibitem{tufino2024}
+E.~Tufino, S.~Oss, and M.~Alemani, ``Integrating Python data analysis in an existing introductory laboratory course,'' \emph{European Journal of Physics}, vol.~45, no.~4, p.~045707, 2024.
+
+\bibitem{gum2008}
+JCGM, \emph{Evaluation of measurement data --- Guide to the expression of uncertainty in measurement (GUM)}, Joint Committee for Guides in Metrology, JCGM 100:2008, 2008.
+\end{thebibliography}
+
+\clearpage
+\appendix
+
+\section{Konfigurasi Parameter Simulasi (\texttt{config\_kasus.json})}
+\lstinputlisting{config_kasus.json}
+
+\section{Kode Program Simulasi Python (\texttt{simulasi\_nozzle.py})}
+\lstinputlisting[language=Python]{simulasi_nozzle.py}
+
+\section{Skrip Validasi MATLAB (\texttt{validasi\_ode45.m})}
+\lstinputlisting[language=Matlab]{validasi_ode45.m}
+
+\section{Skrip Visualisasi Gnuplot (\texttt{plot\_semua.gp})}
+\lstinputlisting{plot_semua.gp}
+
+\end{document}

@@ -1,0 +1,8 @@
+Toleransi verifikasi: 1e-09
+lambda=0.50: galat maksimum=6.939e-17; titik=201; t_akhir*=2.00; omega_akhir*=0.00
+lambda=0.75: galat maksimum=1.110e-16; titik=401; t_akhir*=4.00; omega_akhir*=0.00
+lambda=1.00: galat maksimum=0.000e+00; titik=501; t_akhir*=5.00; omega_akhir*=1.00
+lambda=1.25: galat maksimum=8.882e-16; titik=501; t_akhir*=5.00; omega_akhir*=2.25
+lambda=1.50: galat maksimum=1.776e-15; titik=501; t_akhir*=5.00; omega_akhir*=3.50
+Semua pemeriksaan matematis lulus.
+Grafik dibuat secara terpisah menggunakan Gnuplot.

@@ -1,0 +1,33 @@
+{
+  "kasus": "Analisis Pengaruh Variasi Tekanan Fluida terhadap Pola dan Jangkauan Penyemprotan Air pada Nozzle",
+  "fluida": {
+    "rho_air": 998.0,
+    "rho_udara": 1.204,
+    "p_atm_pa": 101325.0,
+    "p_uap_pa": 2340.0,
+    "g": 9.80665
+  },
+  "nozzle": {
+    "D_pipa_m": 0.016,
+    "d_nozzle_m": 0.003,
+    "Cd": 0.92,
+    "Cv": 0.96,
+    "tinggi_nozzle_m": 1.0,
+    "sudut_default_deg": 45.0
+  },
+  "droplet": {
+    "d_droplet_m": 0.002,
+    "Cd_bola": 0.47
+  },
+  "eksperimen": {
+    "skenario_tekanan_kpa": [100, 150, 200, 250, 300],
+    "sudut_variasi_deg": [15, 25, 30, 35, 40, 45, 50, 60, 75],
+    "sensitivitas_diameter_mm": [2.0, 3.0, 4.0],
+    "sensitivitas_droplet_mm": [1.0, 2.0, 3.0]
+  },
+  "numerik": {
+    "dt_s": 0.001,
+    "t_max_s": 10.0,
+    "toleransi_verifikasi": 1e-9
+  }
+}

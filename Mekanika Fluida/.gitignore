@@ -1,0 +1,13 @@
+# File sementara kompilasi LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Pengaturan lokal editor & cache Python
+.vscode/
+__pycache__/
+*.pyc

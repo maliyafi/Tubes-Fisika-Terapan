@@ -1,0 +1,7 @@
+# SHA-256 CSV — paket sumber dan paket revisi
+881944326391d9984806bc4c90c4b5488952415bf2dd4af265baea5e98e11d65  data/data_lambda_0.50.csv
+fdda3e2f29d0b01d3033fc671c7eae7333947b5c15a8e2168cdf3ee985501a25  data/data_lambda_0.75.csv
+3c081d1f105a9178fcb4f73db34ed6ea2f744a681e0cdf122ed4365d8df1745d  data/data_lambda_1.00.csv
+fe834e6640d03ffd88beed2dc3684dee2f1f9a9658ca6ac114e6544813e7d7a4  data/data_lambda_1.25.csv
+86ffb02002b091a25a70154b1264e11a78651edc6fa8f5efa4392c0a86f48abc  data/data_lambda_1.50.csv
+547d3c7681a2163cc95592c9485633df42be2262fe5389d852de798b6b0db6ed  data/data_simulasi_gabungan.csv
